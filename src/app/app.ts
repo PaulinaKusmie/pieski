@@ -1,12 +1,28 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { AnimalCardComponent  } from '../../src/app/core/animals/animals'
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [ FormsModule],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
+
 export class App {
-  protected readonly title = signal('pieski');
+ title = "PLAN TYGODNIA";
+ subtitle = "Dyżury pracowników";
+ name = "";
+
+ days = [ {  id: 1, name:"Poniedziałek", morning:"", eveninig:""},
+  { id: 2, name:"Wtorek", morning:"", eveninig:""},
+  { id: 3, name:"Środa", morning:"", eveninig:""}]
+
+
+ save(){
+  console.log(this.days);
+ }
+
+ 
 }
