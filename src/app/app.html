@@ -1,12 +1,12 @@
-<main class="main flex justify-center items-center">
-  <div class="card p-6 rounded-2xl drop-shadow-amber-600" >
-
+<main class="main d-flex justify-content-center align-items-center">
+  <div class="card w-100">
 
       <h1> {{title}}</h1>
       <h2>{{ subtitle}}</h2>
 
-      <table> 
-
+    <mat-tab-group>
+      <mat-tab label="Plan na nowy tydzień">
+      <table>
         <thead>
           <tr>
             <th>Dzień</th>
@@ -16,22 +16,47 @@
         </thead>
    
       <tbody>
-        
-    @for(day of days;track day.id)
+      @for(day of days;track day.id)
       {
-        <tr>
-        <td>{{day.name}}</td>
-        <td><input [(ngModel)]="day.morning"></td>
-        <td><input [(ngModel)]="day.eveninig"></td>
-        </tr>
-      }
-      
-  
+          <app-day [day]="day" mode="edit"></app-day>
+          }
+          </tbody>
+          </table>
+          <div class="save-button-container">
+            <button class="btn btn-primary small-button" (click)="save()">
+              <i class="bi bi-floppy"></i>
+              Zapisz plan
+            </button>
+          </div>
+          
+          </mat-tab>
+          
+          
+          <mat-tab label="Plan na obecny tydzień">
+          
+            <table>
+              <thead>
+          <tr>
+            <th>Dzień</th>
+            <th>Rano</th>
+            <th>Wieczór</th>
+            </tr>
+        </thead>
+        
+        <tbody>
+          @for(day of days;track day.id)
+          {
+          <app-day [day]="day" mode="view"></app-day>
+        }
       </tbody>
-
       </table>
-  
-     <button (click)="save()">Zapisz</button>
+      
+      </mat-tab>
+      </mat-tab-group>
+
+
+
+
   </div>
 </main>
 

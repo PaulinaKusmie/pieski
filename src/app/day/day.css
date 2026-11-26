@@ -1,0 +1,35 @@
+tr{
+    padding: 12px;
+    font-size: 1.25rem;
+    border-bottom: 1px solid var(--pastel-peach);
+
+}
+
+:host {
+  display: contents;
+}
+
+tr :first-child {
+  text-align: left;
+}
+
+
+tr  {
+  text-align: right;
+}
+
+td input
+{
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: 2px solid var(--pastel-peach);
+  border-radius: 5px;
+}
+
+
+td {
+  padding: 0.5rem;
+
+}
+

@@ -1,0 +1,15 @@
+      
+
+       <tr>
+        <td>{{day().name}}</td>
+        @if(mode() == 'edit'){
+        <td><input [(ngModel)]="day().morning" placeholder=" Wpisz osobę"></td>
+        <td><input [(ngModel)]="day().evening" placeholder=" Wpisz osobę"></td>
+        } @else {
+        <td><span>{{day().morning}}</span></td>
+        <td><span>{{day().evening}}</span></td>
+        }
+
+       </tr>
+
+
