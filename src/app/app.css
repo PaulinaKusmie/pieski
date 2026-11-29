@@ -84,12 +84,9 @@ main {
   flex-direction: column;
   align-items: stretch;
   justify-content: center;
-
   border-radius: 2rem;
   padding: 2rem;
-
   box-sizing: border-box;
-
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
@@ -105,7 +102,10 @@ table {
 
 app-day {
   width: 100%;
+}
 
+.mat-tab-group-label {
+font-size: x-large;
 }
 
 input{

@@ -18,6 +18,16 @@ export class App {
 
 private db = inject(Firestore);
 
+    today = new Date()
+    nextWeekDate = new Date()
+
+    todayDate! :Date
+    nextWeekMondayDate!: Date;
+
+    
+
+
+
  days = [ {  id: 1, name:"Poniedziałek", morning:"", evening:""},
   { id: 2, name:"Wtorek", morning:"", evening:""},
   { id: 3, name:"Środa", morning:"", evening:""},
@@ -27,9 +37,27 @@ private db = inject(Firestore);
   { id: 7, name:"Niedziela", morning:"", evening:""}];
 
 
+
+  ngOnInit(): void {
+     this.todayDate = this.findMonday(this.today)
+
+     console.log(this.todayDate.getDate())
+    this.nextWeekDate.setDate(this.today.getDate() + 7)
+    this.nextWeekMondayDate = this.findMonday(this.nextWeekDate)
+      console.log(this.nextWeekMondayDate)
+  }
+
  async save(){
   await setDoc(doc(this.db, "plans", "test"), { days: this.days });
  }
 
+
+ findMonday(date : Date) : Date{
+  const number = date.getDay();
+  const dayNumber = number === 0 ? 7 : number
+  const currentMonday = dayNumber === 1 ? 0 : dayNumber - (dayNumber - 1) 
+  date.setDate(date.getDate() - currentMonday)
+  return date
+ }
  
 }
