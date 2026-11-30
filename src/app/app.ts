@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Day } from './day/day';
-import { Firestore, doc, setDoc } from '@angular/fire/firestore';
+import { Firestore, doc, setDoc, getDoc } from '@angular/fire/firestore';
 import {MatTabsModule} from '@angular/material/tabs';
 
 @Component({
@@ -21,7 +21,7 @@ private db = inject(Firestore);
     today = new Date()
     nextWeekDate = new Date()
 
-    todayDate! :Date
+    mondayDate! :Date
     nextWeekMondayDate!: Date;
 
     
@@ -39,16 +39,16 @@ private db = inject(Firestore);
 
 
   ngOnInit(): void {
-     this.todayDate = this.findMonday(this.today)
+     this.mondayDate = this.findMonday(this.today)
 
-     console.log(this.todayDate.getDate())
     this.nextWeekDate.setDate(this.today.getDate() + 7)
     this.nextWeekMondayDate = this.findMonday(this.nextWeekDate)
-      console.log(this.nextWeekMondayDate)
+
+
   }
 
  async save(){
-  await setDoc(doc(this.db, "plans", "test"), { days: this.days });
+  await setDoc(doc(this.db, "plans", this.fortmatDateKey(this.nextWeekMondayDate) ), { days: this.days });
  }
 
 
@@ -58,6 +58,21 @@ private db = inject(Firestore);
   const currentMonday = dayNumber === 1 ? 0 : dayNumber - (dayNumber - 1) 
   date.setDate(date.getDate() - currentMonday)
   return date
+ }
+
+ private fortmatDateKey(date : Date) : string{ /// DD-MM-YYYY
+   const year = date.getFullYear();
+   const month = date.getMonth();
+   const day = date.getDate();
+
+   return `${day}-${month}-${year}`
+
+ }
+
+ async loadWeek(weekMonday : Date){
+  const dateKey = this.fortmatDateKey(weekMonday)
+  const docRef = doc(this.db, 'plans',dateKey)
+
  }
  
 }
